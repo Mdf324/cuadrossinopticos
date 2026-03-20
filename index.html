@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadros Sinópticos - Aprende fácil | Tecnología para Primer Año</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f9ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: #1e2f3e;
+        }
+
+        /* Contenedor principal */
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas y secciones */
+        .seccion {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #1f6392;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1 span {
+            font-size: 2rem;
+        }
+
+        .subtitulo-clase {
+            font-size: 1.1rem;
+            color: #4a6f8a;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #cbe4fe;
+        }
+
+        .definicion-simple {
+            background: #e8f0fe;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #1f6392;
+        }
+
+        .definicion-simple p {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .destacado {
+            background: #fff4e0;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .caracteristicas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: #fefefe;
+            border: 1px solid #dceaf5;
+            border-radius: 20px;
+            padding: 15px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            color: #1f6392;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #4a627a;
+        }
+
+        /* Estilo para los cuadros sinópticos (versión sencilla) */
+        .ejemplo-titulo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a5d88;
+            margin: 20px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cuadro-sinoptico {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 20px 0 30px 0;
+            border: 1px solid #cde0ef;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        /* Estructura básica del cuadro sinóptico (con llaves visuales) */
+        .tema-principal {
+            background: #2c7cb6;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 25px auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .contenedor-ramas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .rama {
+            flex: 1;
+            min-width: 200px;
+            background: #fafcff;
+            border-radius: 20px;
+            padding: 15px;
+            border-top: 4px solid #ffb347;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .rama h3 {
+            background: #fff0e0;
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            color: #c25d00;
+            margin-bottom: 15px;
+        }
+
+        .rama ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rama li {
+            padding: 8px 0 8px 20px;
+            margin: 5px 0;
+            background: #ffffff;
+            border-left: 3px solid #ffb347;
+            font-size: 0.95rem;
+            color: #2c3e4e;
+        }
+
+        /* Segundo estilo de cuadro (más visual con íconos) */
+        .cuadro-iconos {
+            background: #fef7e8;
+            border-radius: 28px;
+            padding: 20px;
+        }
+
+        .idea-central {
+            text-align: center;
+            background: #2c7cb6;
+            color: white;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .ramas-iconos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .bloque-icono {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .bloque-icono .icono {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .bloque-icono h4 {
+            color: #1f6392;
+            margin: 8px 0;
+        }
+
+        .bloque-icono p {
+            font-size: 0.85rem;
+            color: #4f6f8a;
+        }
+
+        /* estilo para el cuadro de computadora */
+        .lista-sencilla {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+        }
+        .item-partes {
+            background: #eef3fc;
+            flex: 1;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .nota-amigable {
+            background: #e2f0fa;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #c2d6e8, transparent);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #5e7e9c;
+            padding: 15px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+            .rama, .bloque-icono {
+                min-width: 100%;
+            }
+            .tema-principal {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <!-- SECCIÓN EXPLICATIVA: ¿QUÉ SON LOS CUADROS SINÓPTICOS? -->
+    <div class="seccion">
+        <h1>
+            <span>📚</span> 
+            ¿Qué son los cuadros sinópticos?
+        </h1>
+        <div class="subtitulo-clase">
+            Una forma fácil y visual de organizar ideas ✨
+        </div>
+        
+        <div class="definicion-simple">
+            <p><strong>📌 Un cuadro sinóptico</strong> es un dibujo o esquema que nos ayuda a <strong>organizar información</strong> de manera clara. Se parece a un árbol o a un mapa donde la idea principal está arriba o en el centro, y de ahí salen <strong>ramas</strong> con ideas secundarias y detalles más pequeños.</p>
+            <p>🎯 <strong>¿Para qué sirve?</strong> Para estudiar mejor, entender temas difíciles y recordar información importante sin tener que leer textos largos.</p>
+        </div>
+        
+        <div class="destacado">
+            💡 <strong>Piensa en un árbol:</strong> el tronco es el tema principal, las ramas grandes son las ideas principales, y las ramas pequeñas son los detalles. ¡Así funciona un cuadro sinóptico!
+        </div>
+        
+        <div class="caracteristicas">
+            <div class="card">
+                <h3>🎯 1</h3>
+                <p><strong>Jerarquía</strong><br>De lo más importante a lo menos importante</p>
+            </div>
+            <div class="card">
+                <h3>✂️ 2</h3>
+                <p><strong>Sintetiza</strong><br>Resume información larga en palabras clave</p>
+            </div>
+            <div class="card">
+                <h3>👀 3</h3>
+                <p><strong>Visual</strong><br>Usa dibujos, llaves o colores para entender rápido</p>
+            </div>
+            <div class="card">
+                <h3>🧠 4</h3>
+                <p><strong>Fácil de recordar</strong><br>Ayuda a memorizar conceptos</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- EJEMPLOS DE CUADROS SINÓPTICOS - TEMAS BÁSICOS DE TECNOLOGÍA -->
+    <div class="seccion">
+        <h1><span>💻</span> Ejemplos de cuadros sinópticos</h1>
+        <div class="subtitulo-clase">
+            Aprende con temas sencillos de tecnología para primer año
+        </div>
+        
+        <!-- EJEMPLO 1: PARTES DE LA COMPUTADORA -->
+        <div class="ejemplo-titulo">
+            <span>🖥️</span> Ejemplo 1: Partes de una computadora
+        </div>
+        <div class="cuadro-sinoptico">
+            <div style="text-align: center;">
+                <div class="tema-principal">💻 LA COMPUTADORA</div>
+            </div>
+            <div class="contenedor-ramas">
+                <div class="rama">
+                    <h3>🖱️ Hardware</h3>
+                    <ul>
+                        <li><strong>Partes físicas</strong> que se pueden tocar</li>
+                        <li>📀 <strong>Interno:</strong> Procesador (CPU), Memoria RAM, Disco duro</li>
+                        <li>🖨️ <strong>Externo:</strong> Mouse, teclado, monitor, impresora</li>
+                    </ul>
+                </div>
+                <div class="rama">
+                    <h3>📀 Software</h3>
+                    <ul>
+                        <li><strong>Programas e instrucciones</strong></li>
+                        <li>🎮 <strong>Sistema operativo:</strong> Windows, macOS, Linux</li>
+                        <li>📝 <strong>Aplicaciones:</strong> Word, juegos, navegadores</li>
+                    </ul>
+                </div>
+                <div class="rama">
+                    <h3>👤 Usuario</h3>
+                    <ul>
+                        <li>La persona que usa la computadora</li>
+                        <li>Puede ser un estudiante, maestro, diseñador, etc.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="nota-amigable">
+                🌟 <strong>¿Lo ves?</strong> Desde el tema principal "Computadora" salen 3 ramas: Hardware, Software y Usuario. ¡Así se organiza la información!
+            </div>
+        </div>
+        
+        <!-- EJEMPLO 2: TIPOS DE DISPOSITIVOS TECNOLÓGICOS (versión con íconos) -->
+        <div class="ejemplo-titulo">
+            <span>📱</span> Ejemplo 2: Dispositivos tecnológicos
+        </div>
+        <div class="cuadro-sinoptico cuadro-iconos">
+            <div class="idea-central">
+                📱 DISPOSITIVOS TECNOLÓGICOS
+            </div>
+            <div class="ramas-iconos">
+                <div class="bloque-icono">
+                    <span class="icono">💻</span>
+                    <h4>Computadoras</h4>
+                    <p>De escritorio, portátiles (laptops)</p>
+                </div>
+                <div class="bloque-icono">
+                    <span class="icono">📱</span>
+                    <h4>Móviles</h4>
+                    <p>Smartphones, tablets</p>
+                </div>
+                <div class="bloque-icono">
+                    <span class="icono">🎧</span>
+                    <h4>Wearables</h4>
+                    <p>Smartwatches, pulseras inteligentes</p>
+                </div>
+                <div class="bloque-icono">
+                    <span class="icono">🎮</span>
+                    <h4>Consolas</h4>
+                    <p>PlayStation, Xbox, Nintendo Switch</p>
+                </div>
+            </div>
+            <div class="nota-amigable">
+                ✅ En este cuadro, el tema central está en el medio y las ramas salen a los lados. Cada rama tiene ejemplos concretos.
+            </div>
+        </div>
+        
+        <!-- EJEMPLO 3: INTERNET Y SUS SERVICIOS (estructura de llaves) -->
+        <div class="ejemplo-titulo">
+            <span>🌐</span> Ejemplo 3: ¿Qué podemos hacer en Internet?
+        </div>
+        <div class="cuadro-sinoptico">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <div class="tema-principal" style="background: #e68a2e;">🌍 INTERNET</div>
+            </div>
+            <div class="lista-sencilla">
+                <div class="item-partes"><strong>📧 Correo electrónico</strong><br>Enviar mensajes</div>
+                <div class="item-partes"><strong>🔍 Buscadores</strong><br>Google, Bing</div>
+                <div class="item-partes"><strong>📱 Redes sociales</strong><br>Facebook, Instagram, TikTok</div>
+                <div class="item-partes"><strong>🎬 Streaming</strong><br>YouTube, Netflix</div>
+                <div class="item-partes"><strong>📚 Educación online</strong><br>Clases virtuales, tutoriales</div>
+            </div>
+            <div class="nota-amigable" style="background:#fbe9d2;">
+                ⭐ Cuadro sinóptico de tipo "radial" o de lista: muestra los servicios más importantes que ofrece Internet.
+            </div>
+        </div>
+        
+        <!-- EJEMPLO 4: EVOLUCIÓN DEL CELULAR (MUY SENCILLO) -->
+        <div class="ejemplo-titulo">
+            <span>📞</span> Ejemplo 4: Historia de los teléfonos celulares
+        </div>
+        <div class="cuadro-sinoptico">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div class="tema-principal" style="background: #4f8bb3;">📱 EVOLUCIÓN DEL CELULAR</div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+                <div style="background: #eef2fa; border-radius: 20px; padding: 12px; flex: 1; min-width: 130px; text-align: center;">
+                    <strong>📞 1G (1980s)</strong><br>Solo llamadas
+                </div>
+                <div style="background: #eef2fa; border-radius: 20px; padding: 12px; flex: 1; min-width: 130px; text-align: center;">
+                    <strong>📱 2G (1990s)</strong><br>Mensajes de texto
+                </div>
+                <div style="background: #eef2fa; border-radius: 20px; padding: 12px; flex: 1; min-width: 130px; text-align: center;">
+                    <strong>🌐 3G (2000s)</strong><br>Internet móvil básico
+                </div>
+                <div style="background: #eef2fa; border-radius: 20px; padding: 12px; flex: 1; min-width: 130px; text-align: center;">
+                    <strong>⚡ 4G (2010s)</strong><br>Videos, redes sociales
+                </div>
+                <div style="background: #eef2fa; border-radius: 20px; padding: 12px; flex: 1; min-width: 130px; text-align: center;">
+                    <strong>🚀 5G (Actualidad)</strong><br>Velocidad súper rápida
+                </div>
+            </div>
+            <div class="nota-amigable">
+                🗓️ Este cuadro muestra la <strong>línea del tiempo</strong> (organización cronológica). Cada generación es una "rama" con su característica principal.
+            </div>
+        </div>
+        
+        <!-- EJEMPLO 5: SEGURIDAD EN INTERNET PARA NIÑOS (simple) -->
+        <div class="ejemplo-titulo">
+            <span>🔒</span> Ejemplo 5: Consejos para navegar seguro
+        </div>
+        <div class="cuadro-sinoptico">
+            <div class="idea-central" style="background: #2d6a4f;">
+                🔐 NAVEGAR SEGURO EN INTERNET
+            </div>
+            <div class="contenedor-ramas">
+                <div class="rama" style="border-top-color: #2d6a4f;">
+                    <h3>🤐 Contraseñas</h3>
+                    <ul><li>Usa contraseñas difíciles</li><li>No las compartas con nadie</li></ul>
+                </div>
+                <div class="rama" style="border-top-color: #2d6a4f;">
+                    <h3>⚠️ Cuidado con extraños</h3>
+                    <ul><li>No hables con desconocidos</li><li>No des información personal</li></ul>
+                </div>
+                <div class="rama" style="border-top-color: #2d6a4f;">
+                    <h3>📲 Actualizaciones</h3>
+                    <ul><li>Mantén tu antivirus actualizado</li><li>Actualiza apps y sistema</li></ul>
+                </div>
+            </div>
+            <div class="nota-amigable">
+                🌟 Los cuadros sinópticos también sirven para <strong>enseñar reglas y consejos</strong> de forma organizada.
+            </div>
+        </div>
+        
+        <!-- CÓMO HACER UN CUADRO SINÓPTICO - PASOS SENCILLOS -->
+        <div class="ejemplo-titulo">
+            <span>✏️</span> ¿Cómo hacer tu propio cuadro sinóptico?
+        </div>
+        <div class="cuadro-sinoptico" style="background:#fef7e0;">
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between;">
+                <div style="flex:1; min-width: 160px; text-align: center; background: white; border-radius: 20px; padding: 15px;">
+                    <span style="font-size: 1.8rem;">1️⃣</span>
+                    <p><strong>Elige el tema principal</strong><br>Ej: "Dispositivos móviles"</p>
+                </div>
+                <div style="flex:1; min-width: 160px; text-align: center; background: white; border-radius: 20px; padding: 15px;">
+                    <span style="font-size: 1.8rem;">2️⃣</span>
+                    <p><strong>Identifica las ideas principales</strong><br>¿Cuáles son las partes más importantes?</p>
+                </div>
+                <div style="flex:1; min-width: 160px; text-align: center; background: white; border-radius: 20px; padding: 15px;">
+                    <span style="font-size: 1.8rem;">3️⃣</span>
+                    <p><strong>Agrega detalles</strong><br>Subtemas, ejemplos o características</p>
+                </div>
+                <div style="flex:1; min-width: 160px; text-align: center; background: white; border-radius: 20px; padding: 15px;">
+                    <span style="font-size: 1.8rem;">4️⃣</span>
+                    <p><strong>Dibuja las ramas</strong><br>Usa llaves, líneas o cuadros para conectar ideas</p>
+                </div>
+            </div>
+            <hr>
+            <div style="text-align: center; font-size: 1rem; margin-top: 10px;">
+                🎨 <strong>¡Recuerda!</strong> Puedes usar colores, dibujos y palabras clave. Un buen cuadro sinóptico debe ser fácil de entender de un solo vistazo.
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer>
+        📘 Clase para primer año: Los cuadros sinópticos son una herramienta genial para estudiar tecnología y cualquier materia. 
+        <br>✅ Intenta crear el tuyo con tus apuntes. ¡Verás qué fácil es aprender visualmente!
+    </footer>
+</div>
+</body>
+</html>
